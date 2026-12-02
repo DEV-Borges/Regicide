@@ -5,7 +5,7 @@ namespace Regicide.Services;
 
 public class GameSaveService
 {
-    private readonly string _savePath = Path.Combine(FileSystem.AppDataDirectory, "regicide_save.json");
+    private readonly string _savePath = Path.Combine(FileSystem.AppDataDirectory, "kingskiller_save.json");
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {

@@ -5,7 +5,7 @@ namespace Regicide.Services;
 
 public class StatsService
 {
-    private readonly string _statsPath = Path.Combine(FileSystem.AppDataDirectory, "regicide_stats.json");
+    private readonly string _statsPath = Path.Combine(FileSystem.AppDataDirectory, "kingskiller_stats.json");
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {

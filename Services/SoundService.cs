@@ -19,7 +19,7 @@ public enum SoundEffect
 
 public class SoundService
 {
-    private const string PrefKey = "regicide_sound_enabled";
+    private const string PrefKey = "kingskiller_sound_enabled";
     private const int SampleRate = 22050;
 
     private readonly Dictionary<SoundEffect, byte[]> _clips = [];
