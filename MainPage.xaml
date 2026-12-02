@@ -4,172 +4,342 @@
              xmlns:vm="clr-namespace:Regicide.ViewModels"
              x:Class="Regicide.MainPage"
              x:DataType="vm:GameViewModel"
-             BackgroundColor="#16211E"
+             BackgroundColor="#121C19"
              Title="REGICIDE">
 
     <Grid>
         <!-- CAMADA 1: TABULEIRO DO JOGO -->
-        <Grid RowDefinitions="Auto,Auto,*,Auto,Auto,Auto" Padding="14" RowSpacing="10">
+        <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto,Auto" Padding="12" RowSpacing="8">
 
-            <!-- Barra superior: contadores + Histórico + Menu -->
-            <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <!-- Barra superior: contadores + Som + Regras + Histórico + Menu -->
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="6">
                 <Label Text="{Binding DeckCounters}"
                        TextColor="#D8E2DC"
-                       FontSize="12"
+                       FontSize="11"
                        VerticalOptions="Center" />
                 <Button Grid.Column="1"
-                        Text="📜"
-                        Command="{Binding ToggleHistoryCommand}"
-                        BackgroundColor="#2A3D37"
+                        Text="{Binding SoundIcon}"
+                        Command="{Binding ToggleSoundCommand}"
+                        BackgroundColor="#243530"
                         TextColor="White"
-                        HeightRequest="36"
-                        WidthRequest="44"
+                        HeightRequest="34"
+                        WidthRequest="38"
                         Padding="0" />
                 <Button Grid.Column="2"
-                        Text="☰ Menu"
+                        Text="?"
+                        Command="{Binding OpenRulesCommand}"
+                        BackgroundColor="#243530"
+                        TextColor="#FFD166"
+                        FontAttributes="Bold"
+                        HeightRequest="34"
+                        WidthRequest="38"
+                        Padding="0" />
+                <Button Grid.Column="3"
+                        Text="📜"
+                        Command="{Binding ToggleHistoryCommand}"
+                        BackgroundColor="#243530"
+                        TextColor="White"
+                        HeightRequest="34"
+                        WidthRequest="38"
+                        Padding="0" />
+                <Button Grid.Column="4"
+                        Text="☰"
                         Command="{Binding OpenMenuCommand}"
                         BackgroundColor="#2A3D37"
                         TextColor="White"
-                        HeightRequest="36"
-                        Padding="12,0" />
+                        FontAttributes="Bold"
+                        HeightRequest="34"
+                        WidthRequest="42"
+                        Padding="0" />
             </Grid>
 
             <!-- Referência dos efeitos de cada naipe -->
             <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
-                <Border Grid.Column="0" BackgroundColor="#1E2C28" Stroke="#354F46" StrokeShape="RoundRectangle 8" Padding="6,4" Opacity="{Binding HeartsOpacity}">
+                <Border Grid.Column="0" BackgroundColor="#1A2723" Stroke="#314A42" StrokeShape="RoundRectangle 8" Padding="4,4" Opacity="{Binding HeartsOpacity}">
                     <VerticalStackLayout HorizontalOptions="Center" Spacing="1">
-                        <Label Text="♥ Copas" TextColor="#FF6B6B" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" />
-                        <Label Text="Cura baralho" TextColor="#CBD8D3" FontSize="10" HorizontalOptions="Center" />
+                        <Label Text="♥ Copas" TextColor="#FF6B6B" FontSize="11" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="Cura baralho" TextColor="#CBD8D3" FontSize="9" HorizontalOptions="Center" />
                     </VerticalStackLayout>
                 </Border>
-                <Border Grid.Column="1" BackgroundColor="#1E2C28" Stroke="#354F46" StrokeShape="RoundRectangle 8" Padding="6,4" Opacity="{Binding DiamondsOpacity}">
+                <Border Grid.Column="1" BackgroundColor="#1A2723" Stroke="#314A42" StrokeShape="RoundRectangle 8" Padding="4,4" Opacity="{Binding DiamondsOpacity}">
                     <VerticalStackLayout HorizontalOptions="Center" Spacing="1">
-                        <Label Text="♦ Ouros" TextColor="#FF6B6B" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" />
-                        <Label Text="Compra cartas" TextColor="#CBD8D3" FontSize="10" HorizontalOptions="Center" />
+                        <Label Text="♦ Ouros" TextColor="#FF6B6B" FontSize="11" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="Compra cartas" TextColor="#CBD8D3" FontSize="9" HorizontalOptions="Center" />
                     </VerticalStackLayout>
                 </Border>
-                <Border Grid.Column="2" BackgroundColor="#1E2C28" Stroke="#354F46" StrokeShape="RoundRectangle 8" Padding="6,4" Opacity="{Binding SpadesOpacity}">
+                <Border Grid.Column="2" BackgroundColor="#1A2723" Stroke="#314A42" StrokeShape="RoundRectangle 8" Padding="4,4" Opacity="{Binding SpadesOpacity}">
                     <VerticalStackLayout HorizontalOptions="Center" Spacing="1">
-                        <Label Text="♠ Espadas" TextColor="White" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" />
-                        <Label Text="Escudo" TextColor="#CBD8D3" FontSize="10" HorizontalOptions="Center" />
+                        <Label Text="♠ Espadas" TextColor="White" FontSize="11" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="Escudo" TextColor="#CBD8D3" FontSize="9" HorizontalOptions="Center" />
                     </VerticalStackLayout>
                 </Border>
-                <Border Grid.Column="3" BackgroundColor="#1E2C28" Stroke="#354F46" StrokeShape="RoundRectangle 8" Padding="6,4" Opacity="{Binding ClubsOpacity}">
+                <Border Grid.Column="3" BackgroundColor="#1A2723" Stroke="#314A42" StrokeShape="RoundRectangle 8" Padding="4,4" Opacity="{Binding ClubsOpacity}">
                     <VerticalStackLayout HorizontalOptions="Center" Spacing="1">
-                        <Label Text="♣ Paus" TextColor="White" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" />
-                        <Label Text="Dano x2" TextColor="#CBD8D3" FontSize="10" HorizontalOptions="Center" />
+                        <Label Text="♣ Paus" TextColor="White" FontSize="11" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="Dano x2" TextColor="#CBD8D3" FontSize="9" HorizontalOptions="Center" />
                     </VerticalStackLayout>
                 </Border>
             </Grid>
 
-            <!-- Arena central: Inimigo atual + Cartas jogadas na mesa -->
-            <VerticalStackLayout Grid.Row="2" Spacing="10" VerticalOptions="Center">
-                <Border BackgroundColor="#202F2B"
-                        Stroke="#4A6B60"
-                        StrokeThickness="2"
-                        StrokeShape="RoundRectangle 16"
-                        Padding="18,14"
-                        HorizontalOptions="Center"
-                        MinimumWidthRequest="250">
-                    <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
-                        <Label Text="INIMIGO ATUAL" FontSize="11" TextColor="#94B0A6" HorizontalOptions="Center" />
-                        <Label Text="{Binding EnemyTitle}" TextColor="{Binding EnemyColor}" FontSize="50" FontAttributes="Bold" HorizontalOptions="Center" />
-                        <Label Text="{Binding EnemyStats}" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" />
-                        <Label Text="{Binding EnemyImmunity}" TextColor="#F4A261" FontSize="13" HorizontalOptions="Center" />
-                    </VerticalStackLayout>
-                </Border>
+            <!-- Barra Multiplayer -->
+            <Border Grid.Row="2"
+                    IsVisible="{Binding IsMultiplayer}"
+                    BackgroundColor="#182C26"
+                    Stroke="#2A9D8F"
+                    StrokeShape="RoundRectangle 8"
+                    Padding="10,5">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <Label Grid.Column="0" Text="{Binding ActivePlayerBanner}" TextColor="#FFD166" FontSize="12" FontAttributes="Bold" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="{Binding OtherPlayersSummary}" TextColor="#CBD8D3" FontSize="11" HorizontalTextAlignment="End" VerticalOptions="Center" />
+                </Grid>
+            </Border>
 
-                <!-- Cartas jogadas contra este inimigo -->
-                <VerticalStackLayout Spacing="4" IsVisible="{Binding HasPlayedCards}">
-                    <Label Text="CARTAS NA MESA"
-                           FontSize="10"
-                           TextColor="#94B0A6"
-                           HorizontalOptions="Center" />
-                    <CollectionView ItemsSource="{Binding PlayedCards}"
-                                    ItemsLayout="HorizontalList"
-                                    HeightRequest="66"
-                                    HorizontalOptions="Center">
-                        <CollectionView.ItemTemplate>
-                            <DataTemplate x:DataType="vm:CardViewModel">
-                                <Border Margin="3,2"
-                                        WidthRequest="46"
-                                        HeightRequest="60"
-                                        BackgroundColor="#F5F5F5"
-                                        Stroke="#4A6B60"
+            <!-- Arena central: Card Real do Inimigo + Cartas na Mesa + Texto Flutuante -->
+            <Grid Grid.Row="3">
+                <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+
+                    <!-- Card Real Customizado do Inimigo -->
+                    <Border x:Name="EnemyCardBorder"
+                            Stroke="{Binding EnemyFrameColor}"
+                            StrokeThickness="2.5"
+                            StrokeShape="RoundRectangle 18"
+                            Padding="6"
+                            HorizontalOptions="Center"
+                            WidthRequest="268">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#232B38" Offset="0.0" />
+                                <GradientStop Color="#141922" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+
+                        <!-- Moldura ornamental interna -->
+                        <Border Stroke="#33FFFFFF"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 13"
+                                BackgroundColor="Transparent"
+                                Padding="14,10">
+                            <VerticalStackLayout Spacing="6">
+
+                                <!-- Cabeçalho: Rank nos cantos + Coroa vetorial -->
+                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                    <Label Grid.Column="0" Text="{Binding EnemyRankBadge}" TextColor="{Binding EnemyColor}" FontSize="18" FontAttributes="Bold" />
+                                    <Path Grid.Column="1"
+                                          Data="M 2,16 L 5,5 L 11,11 L 16,2 L 21,11 L 27,5 L 30,16 Z"
+                                          Fill="{Binding EnemyCrownColor}"
+                                          HeightRequest="18"
+                                          WidthRequest="32"
+                                          Aspect="Uniform"
+                                          HorizontalOptions="Center"
+                                          VerticalOptions="Center" />
+                                    <Label Grid.Column="2" Text="{Binding EnemyRankBadge}" TextColor="{Binding EnemyColor}" FontSize="18" FontAttributes="Bold" />
+                                </Grid>
+
+                                <!-- Nome do Monarca -->
+                                <Label Text="{Binding EnemyRankName}"
+                                       TextColor="{Binding EnemyCrownColor}"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       CharacterSpacing="1.2"
+                                       HorizontalOptions="Center" />
+
+                                <!-- Medalhão central do Naipe -->
+                                <Border HeightRequest="64"
+                                        WidthRequest="64"
+                                        StrokeShape="RoundRectangle 32"
+                                        BackgroundColor="#18FFFFFF"
+                                        Stroke="{Binding EnemyFrameColor}"
                                         StrokeThickness="1"
-                                        StrokeShape="RoundRectangle 6"
-                                        Padding="4">
-                                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="0">
-                                        <Label Text="{Binding RankLabel}" TextColor="{Binding TextColor}" FontAttributes="Bold" FontSize="13" HorizontalOptions="Center" />
-                                        <Label Text="{Binding SuitSymbol}" TextColor="{Binding TextColor}" FontSize="18" HorizontalOptions="Center" />
-                                    </VerticalStackLayout>
+                                        HorizontalOptions="Center">
+                                    <Label Text="{Binding EnemySuitSymbol}"
+                                           TextColor="{Binding EnemyColor}"
+                                           FontSize="36"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
                                 </Border>
-                            </DataTemplate>
-                        </CollectionView.ItemTemplate>
-                    </CollectionView>
-                </VerticalStackLayout>
-            </VerticalStackLayout>
 
-            <!-- Barra de último evento (toque para abrir o histórico completo) -->
-            <Border Grid.Row="3"
-                    BackgroundColor="#101816"
-                    Stroke="#2A3D37"
+                                <!-- Barra de Vida -->
+                                <VerticalStackLayout Spacing="2" Margin="0,2,0,0">
+                                    <Grid ColumnDefinitions="Auto,*">
+                                        <Label Grid.Column="0" Text="❤ VIDA" TextColor="#94B0A6" FontSize="10" FontAttributes="Bold" />
+                                        <Label Grid.Column="1" Text="{Binding EnemyHpText}" TextColor="White" FontSize="11" FontAttributes="Bold" HorizontalTextAlignment="End" />
+                                    </Grid>
+                                    <ProgressBar Progress="{Binding EnemyHpProgress}"
+                                                 ProgressColor="#E63946"
+                                                 BackgroundColor="#2E3846"
+                                                 HeightRequest="8" />
+                                </VerticalStackLayout>
+
+                                <!-- Badges de Ataque e Escudo -->
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,2,0,0">
+                                    <Border Grid.Column="0" BackgroundColor="#2A1D22" Stroke="#7F3B42" StrokeShape="RoundRectangle 8" Padding="8,4">
+                                        <Label Text="{Binding EnemyAttackText, StringFormat='⚔ Ataque: {0}'}"
+                                               TextColor="#FFB4A2"
+                                               FontSize="12"
+                                               FontAttributes="Bold"
+                                               HorizontalOptions="Center" />
+                                    </Border>
+                                    <Border Grid.Column="1" BackgroundColor="#1A2C30" Stroke="#3D6E78" StrokeShape="RoundRectangle 8" Padding="8,4">
+                                        <Label Text="{Binding EnemyShieldText, StringFormat='🛡 Escudo: {0}'}"
+                                               TextColor="#A8DADC"
+                                               FontSize="12"
+                                               FontAttributes="Bold"
+                                               HorizontalOptions="Center" />
+                                    </Border>
+                                </Grid>
+
+                                <!-- Imunidade -->
+                                <Label Text="{Binding EnemyImmunity}"
+                                       TextColor="#F4A261"
+                                       FontSize="11"
+                                       HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Border>
+
+                    <!-- Cartas jogadas na mesa (miniaturas customizadas) -->
+                    <VerticalStackLayout Spacing="3" IsVisible="{Binding HasPlayedCards}">
+                        <Label Text="CARTAS NA MESA" FontSize="10" TextColor="#94B0A6" HorizontalOptions="Center" />
+                        <CollectionView ItemsSource="{Binding PlayedCards}"
+                                        ItemsLayout="HorizontalList"
+                                        HeightRequest="64"
+                                        HorizontalOptions="Center">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:CardViewModel">
+                                    <Border Margin="3,2"
+                                            WidthRequest="46"
+                                            HeightRequest="58"
+                                            BackgroundColor="{Binding CardBackground}"
+                                            Stroke="{Binding DefaultStrokeColor}"
+                                            StrokeThickness="1.5"
+                                            StrokeShape="RoundRectangle 7"
+                                            Padding="3">
+                                        <Border Stroke="{Binding InnerFrameColor}" StrokeThickness="1" StrokeShape="RoundRectangle 5" BackgroundColor="Transparent">
+                                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="-2">
+                                                <Label Text="{Binding RankLabel}" TextColor="{Binding TextColor}" FontAttributes="Bold" FontSize="12" HorizontalOptions="Center" />
+                                                <Label Text="{Binding SuitSymbol}" TextColor="{Binding TextColor}" FontSize="17" HorizontalOptions="Center" />
+                                            </VerticalStackLayout>
+                                        </Border>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Texto flutuante das animações -->
+                <Label x:Name="FloatingDamageLabel"
+                       Text=""
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Opacity="0"
+                       InputTransparent="True" />
+            </Grid>
+
+            <!-- Barra de último evento -->
+            <Border Grid.Row="4"
+                    BackgroundColor="#0D1412"
+                    Stroke="#243630"
                     StrokeShape="RoundRectangle 10"
-                    Padding="12,10">
+                    Padding="10,7">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding ToggleHistoryCommand}" />
                 </Border.GestureRecognizers>
-                <VerticalStackLayout Spacing="2">
-                    <Label Text="{Binding StatusMessage}"
-                           TextColor="#E9F5F0"
-                           FontSize="13"
-                           HorizontalTextAlignment="Center" />
-                    <Label Text="Toque para ver o histórico completo"
-                           TextColor="#6E8C82"
-                           FontSize="10"
-                           HorizontalTextAlignment="Center" />
+                <VerticalStackLayout Spacing="1">
+                    <Label Text="{Binding StatusMessage}" TextColor="#E9F5F0" FontSize="12" HorizontalTextAlignment="Center" />
+                    <Label Text="Toque para ver o histórico completo" TextColor="#607C73" FontSize="9" HorizontalTextAlignment="Center" />
                 </VerticalStackLayout>
             </Border>
 
-            <!-- Mão do jogador -->
-            <CollectionView Grid.Row="4"
-                            ItemsSource="{Binding Hand}"
-                            ItemsLayout="HorizontalList"
-                            HeightRequest="130">
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="vm:CardViewModel">
-                        <Border Margin="4,14,4,4"
-                                WidthRequest="74"
-                                HeightRequest="108"
-                                BackgroundColor="White"
-                                Stroke="#CCCCCC"
-                                StrokeThickness="2"
-                                StrokeShape="RoundRectangle 10"
-                                Padding="6">
-                            <Border.Triggers>
-                                <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
-                                    <Setter Property="Stroke" Value="#F4A261" />
-                                    <Setter Property="StrokeThickness" Value="3" />
-                                    <Setter Property="TranslationY" Value="-12" />
-                                </DataTrigger>
-                            </Border.Triggers>
+            <!-- Mão do jogador (Arte Customizada das Cartas) -->
+            <Grid x:Name="HandSection" Grid.Row="5">
+                <CollectionView ItemsSource="{Binding Hand}"
+                                ItemsLayout="HorizontalList"
+                                HeightRequest="134">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CardViewModel">
+                            <Border Margin="4,16,4,4"
+                                    WidthRequest="78"
+                                    HeightRequest="112"
+                                    BackgroundColor="{Binding CardBackground}"
+                                    Stroke="{Binding StrokeColor}"
+                                    StrokeThickness="{Binding StrokeThickness}"
+                                    StrokeShape="RoundRectangle 11"
+                                    TranslationY="{Binding CardTranslationY}"
+                                    Padding="4">
 
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding TapCommand}" />
-                            </Border.GestureRecognizers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding TapCommand}" />
+                                </Border.GestureRecognizers>
 
-                            <Grid RowDefinitions="Auto,*,Auto">
-                                <Label Grid.Row="0" Text="{Binding RankLabel}" TextColor="{Binding TextColor}" FontAttributes="Bold" FontSize="16" />
-                                <Label Grid.Row="1" Text="{Binding SuitSymbol}" TextColor="{Binding TextColor}" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center" />
-                                <Label Grid.Row="2" Text="{Binding Value}" TextColor="#666666" FontSize="11" HorizontalOptions="End" />
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+                                <!-- Moldura ornamental interna da carta -->
+                                <Border Stroke="{Binding InnerFrameColor}"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 7"
+                                        BackgroundColor="Transparent"
+                                        Padding="4,3">
+                                    <Grid RowDefinitions="Auto,*,Auto">
+
+                                        <!-- Canto superior esquerdo + emblema -->
+                                        <Grid Grid.Row="0" ColumnDefinitions="Auto,*">
+                                            <HorizontalStackLayout Grid.Column="0" Spacing="1">
+                                                <Label Text="{Binding RankLabel}" TextColor="{Binding TextColor}" FontAttributes="Bold" FontSize="13" />
+                                                <Label Text="{Binding SuitSymbol}" TextColor="{Binding TextColor}" FontSize="11" VerticalOptions="Center" />
+                                            </HorizontalStackLayout>
+                                            <Label Grid.Column="1"
+                                                   Text="{Binding EmblemBadge}"
+                                                   IsVisible="{Binding HasEmblemBadge}"
+                                                   FontSize="11"
+                                                   HorizontalTextAlignment="End" />
+                                        </Grid>
+
+                                        <!-- Medalhão central -->
+                                        <VerticalStackLayout Grid.Row="1" HorizontalOptions="Center" VerticalOptions="Center" Spacing="1">
+                                            <Border HeightRequest="38"
+                                                    WidthRequest="38"
+                                                    StrokeShape="RoundRectangle 19"
+                                                    BackgroundColor="{Binding MedallionColor}"
+                                                    Stroke="Transparent"
+                                                    HorizontalOptions="Center">
+                                                <Label Text="{Binding SuitSymbol}"
+                                                       TextColor="{Binding TextColor}"
+                                                       FontSize="22"
+                                                       HorizontalOptions="Center"
+                                                       VerticalOptions="Center" />
+                                            </Border>
+                                            <Label Text="{Binding PowerTag}"
+                                                   TextColor="{Binding SubTextColor}"
+                                                   FontSize="7"
+                                                   FontAttributes="Bold"
+                                                   HorizontalOptions="Center" />
+                                        </VerticalStackLayout>
+
+                                        <!-- Valor + canto inferior direito espelhado -->
+                                        <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+                                            <Label Grid.Column="0"
+                                                   Text="{Binding Value, StringFormat='⚡{0}'}"
+                                                   TextColor="{Binding SubTextColor}"
+                                                   FontSize="9"
+                                                   VerticalOptions="Center" />
+                                            <Label Grid.Column="1"
+                                                   Text="{Binding RankLabel}"
+                                                   TextColor="{Binding TextColor}"
+                                                   FontAttributes="Bold"
+                                                   FontSize="12"
+                                                   Rotation="180" />
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
 
             <!-- Botões de ação -->
-            <Grid Grid.Row="5" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <Grid x:Name="ActionButtonsGrid" Grid.Row="6" ColumnDefinitions="*,Auto" ColumnSpacing="10">
                 <Button Grid.Column="0"
                         Text="{Binding ActionButtonText}"
                         Command="{Binding ConfirmActionCommand}"
@@ -178,94 +348,97 @@
                         TextColor="White"
                         FontAttributes="Bold"
                         HeightRequest="48" />
+
                 <Button Grid.Column="1"
+                        IsVisible="{Binding IsSolo}"
                         Text="{Binding JestersRemaining, StringFormat='🃏 Bobo ({0})'}"
                         Command="{Binding UseJesterCommand}"
                         IsEnabled="{Binding CanUseJester}"
                         BackgroundColor="#E76F51"
                         TextColor="White"
                         HeightRequest="48" />
+
+                <Button Grid.Column="1"
+                        IsVisible="{Binding IsMultiplayer}"
+                        Text="Passar Turno"
+                        Command="{Binding YieldTurnCommand}"
+                        IsEnabled="{Binding CanYield}"
+                        BackgroundColor="#E76F51"
+                        TextColor="White"
+                        HeightRequest="48">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding CanYield}" Value="False">
+                            <Setter Property="Opacity" Value="0.35" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
             </Grid>
         </Grid>
 
-        <!-- CAMADA 2: HISTÓRICO DA PARTIDA -->
-        <Grid IsVisible="{Binding IsHistoryVisible}"
-              BackgroundColor="#D90D1512"
-              InputTransparent="False"
-              Padding="20">
-            <Border BackgroundColor="#1E2C28"
-                    Stroke="#4A6B60"
-                    StrokeThickness="2"
-                    StrokeShape="RoundRectangle 18"
-                    Padding="18"
-                    MaximumWidthRequest="420"
-                    MaximumHeightRequest="520"
-                    VerticalOptions="Center">
-                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
-                    <Label Grid.Row="0"
-                           Text="Histórico da Partida"
-                           TextColor="#F4A261"
-                           FontSize="20"
-                           FontAttributes="Bold"
-                           HorizontalOptions="Center" />
+        <!-- CAMADA 2: ESCOLHA DO PRÓXIMO JOGADOR (BOBO NO MULTIPLAYER) -->
+        <Grid IsVisible="{Binding IsJesterTargetVisible}" BackgroundColor="#E60D1512" InputTransparent="False" Padding="24">
+            <Border BackgroundColor="#1E2C28" Stroke="#C77DFF" StrokeThickness="2" StrokeShape="RoundRectangle 18" Padding="22" WidthRequest="300" HorizontalOptions="Center" VerticalOptions="Center">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="🃏 Bobo da Corte!" TextColor="#C77DFF" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label Text="Escolha quem joga o próximo turno:" TextColor="#E9F5F0" FontSize="13" HorizontalTextAlignment="Center" />
+                    <CollectionView ItemsSource="{Binding JesterTargets}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:PlayerChoiceViewModel">
+                                <Button Text="{Binding Label}" Command="{Binding SelectCommand}" BackgroundColor="#2A9D8F" TextColor="White" FontAttributes="Bold" Margin="0,4" HeightRequest="44" />
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
 
+        <!-- CAMADA 3: TELA DE PRIVACIDADE (MULTIPLAYER LOCAL) -->
+        <Grid IsVisible="{Binding IsTurnTransitionVisible}" BackgroundColor="#FA0D1512" InputTransparent="False" Padding="24">
+            <Border BackgroundColor="#1E2C28" Stroke="#FFD166" StrokeThickness="2" StrokeShape="RoundRectangle 20" Padding="28" WidthRequest="310" HorizontalOptions="Center" VerticalOptions="Center">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="🔄 Troca de Turno" TextColor="#94B0A6" FontSize="14" HorizontalOptions="Center" />
+                    <Label Text="{Binding TurnTransitionTitle}" TextColor="#FFD166" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label Text="{Binding TurnTransitionSubtitle}" TextColor="#E9F5F0" FontSize="13" HorizontalTextAlignment="Center" />
+                    <Button Text="Ver Minhas Cartas" Command="{Binding RevealCurrentPlayerHandCommand}" BackgroundColor="#2A9D8F" TextColor="White" FontAttributes="Bold" HeightRequest="48" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- CAMADA 4: HISTÓRICO DA PARTIDA -->
+        <Grid IsVisible="{Binding IsHistoryVisible}" BackgroundColor="#D90D1512" InputTransparent="False" Padding="20">
+            <Border BackgroundColor="#1E2C28" Stroke="#4A6B60" StrokeThickness="2" StrokeShape="RoundRectangle 18" Padding="18" MaximumWidthRequest="420" MaximumHeightRequest="520" VerticalOptions="Center">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+                    <Label Grid.Row="0" Text="Histórico da Partida" TextColor="#F4A261" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" />
                     <CollectionView Grid.Row="1" ItemsSource="{Binding History}">
                         <CollectionView.ItemTemplate>
                             <DataTemplate x:DataType="x:String">
-                                <Border BackgroundColor="#141F1C"
-                                        StrokeShape="RoundRectangle 8"
-                                        Padding="10,8"
-                                        Margin="0,0,0,6">
-                                    <Label Text="{Binding .}"
-                                           TextColor="#E9F5F0"
-                                           FontSize="13" />
+                                <Border BackgroundColor="#141F1C" StrokeShape="RoundRectangle 8" Padding="10,8" Margin="0,0,0,6">
+                                    <Label Text="{Binding .}" TextColor="#E9F5F0" FontSize="13" />
                                 </Border>
                             </DataTemplate>
                         </CollectionView.ItemTemplate>
                     </CollectionView>
-
-                    <Button Grid.Row="2"
-                            Text="Fechar"
-                            Command="{Binding ToggleHistoryCommand}"
-                            BackgroundColor="#2A9D8F"
-                            TextColor="White"
-                            FontAttributes="Bold"
-                            HeightRequest="42" />
+                    <Button Grid.Row="2" Text="Fechar" Command="{Binding ToggleHistoryCommand}" BackgroundColor="#2A9D8F" TextColor="White" FontAttributes="Bold" HeightRequest="42" />
                 </Grid>
             </Border>
         </Grid>
 
-        <!-- CAMADA 3: MENU (INICIAL E DE PAUSA) -->
-        <Grid IsVisible="{Binding IsMenuVisible}"
-              BackgroundColor="#EB0D1512"
-              InputTransparent="False">
-            <Border BackgroundColor="#1E2C28"
-                    Stroke="#4A6B60"
-                    StrokeThickness="2"
-                    StrokeShape="RoundRectangle 20"
-                    Padding="28"
-                    WidthRequest="280"
-                    HorizontalOptions="Center"
-                    VerticalOptions="Center">
-                <VerticalStackLayout Spacing="14">
-                    <Label Text="REGICIDE"
-                           TextColor="#F4A261"
-                           FontSize="32"
-                           FontAttributes="Bold"
-                           HorizontalOptions="Center" />
-                    <Label Text="Modo Solo"
-                           TextColor="#94B0A6"
-                           FontSize="14"
-                           HorizontalOptions="Center"
-                           Margin="0,-8,0,10" />
+        <!-- CAMADA 5: MENU (INICIAL E DE PAUSA) -->
+        <Grid IsVisible="{Binding IsMenuVisible}" BackgroundColor="#EB0D1512" InputTransparent="False">
+            <Border BackgroundColor="#1E2C28" Stroke="#4A6B60" StrokeThickness="2" StrokeShape="RoundRectangle 20" Padding="24" WidthRequest="310" HorizontalOptions="Center" VerticalOptions="Center">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="REGICIDE" TextColor="#F4A261" FontSize="32" FontAttributes="Bold" HorizontalOptions="Center" />
 
-                    <Button Text="Continuar"
-                            Command="{Binding ContinueGameCommand}"
-                            IsEnabled="{Binding CanContinue}"
-                            BackgroundColor="#2A9D8F"
-                            TextColor="White"
-                            FontAttributes="Bold"
-                            HeightRequest="46">
+                    <Label Text="JOGADORES PARA NOVO JOGO" TextColor="#94B0A6" FontSize="11" HorizontalOptions="Center" />
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
+                        <Button Grid.Column="0" Text="1J" Command="{Binding SelectPlayerCountCommand}" CommandParameter="1" BackgroundColor="{Binding Players1Bg}" TextColor="White" FontAttributes="Bold" HeightRequest="38" Padding="0" />
+                        <Button Grid.Column="1" Text="2J" Command="{Binding SelectPlayerCountCommand}" CommandParameter="2" BackgroundColor="{Binding Players2Bg}" TextColor="White" FontAttributes="Bold" HeightRequest="38" Padding="0" />
+                        <Button Grid.Column="2" Text="3J" Command="{Binding SelectPlayerCountCommand}" CommandParameter="3" BackgroundColor="{Binding Players3Bg}" TextColor="White" FontAttributes="Bold" HeightRequest="38" Padding="0" />
+                        <Button Grid.Column="3" Text="4J" Command="{Binding SelectPlayerCountCommand}" CommandParameter="4" BackgroundColor="{Binding Players4Bg}" TextColor="White" FontAttributes="Bold" HeightRequest="38" Padding="0" />
+                    </Grid>
+                    <Label Text="{Binding ModeDescription}" TextColor="#CBD8D3" FontSize="11" HorizontalTextAlignment="Center" Margin="0,-2,0,4" />
+
+                    <Button Text="{Binding ContinueButtonText}" Command="{Binding ContinueGameCommand}" IsEnabled="{Binding CanContinue}" BackgroundColor="#2A9D8F" TextColor="White" FontAttributes="Bold" HeightRequest="42">
                         <Button.Triggers>
                             <DataTrigger TargetType="Button" Binding="{Binding CanContinue}" Value="False">
                                 <Setter Property="Opacity" Value="0.35" />
@@ -273,20 +446,125 @@
                         </Button.Triggers>
                     </Button>
 
-                    <Button Text="Novo Jogo"
-                            Command="{Binding StartNewGameCommand}"
-                            BackgroundColor="#355249"
-                            TextColor="White"
-                            FontAttributes="Bold"
-                            HeightRequest="46" />
+                    <Button Text="Novo Jogo" Command="{Binding StartNewGameCommand}" BackgroundColor="#355249" TextColor="White" FontAttributes="Bold" HeightRequest="42" />
 
-                    <Button Text="Sair"
-                            Command="{Binding ExitGameCommand}"
-                            BackgroundColor="#A63A3A"
-                            TextColor="White"
-                            FontAttributes="Bold"
-                            HeightRequest="46" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Button Grid.Column="0" Text="📖 Regras" Command="{Binding OpenRulesCommand}" BackgroundColor="#2C423B" TextColor="White" FontAttributes="Bold" HeightRequest="42" />
+                        <Button Grid.Column="1" Text="🏆 Stats" Command="{Binding OpenStatsCommand}" BackgroundColor="#2C423B" TextColor="#FFD166" FontAttributes="Bold" HeightRequest="42" />
+                    </Grid>
+
+                    <Button Text="{Binding SoundMenuText}" Command="{Binding ToggleSoundCommand}" BackgroundColor="#243530" TextColor="#D8E2DC" HeightRequest="40" />
+
+                    <Button Text="Sair" Command="{Binding ExitGameCommand}" BackgroundColor="#A63A3A" TextColor="White" FontAttributes="Bold" HeightRequest="42" />
                 </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- CAMADA 6: ESTATÍSTICAS -->
+        <Grid IsVisible="{Binding IsStatsVisible}" BackgroundColor="#EB0D1512" InputTransparent="False" Padding="20">
+            <Border BackgroundColor="#1E2C28" Stroke="#FFD166" StrokeThickness="2" StrokeShape="RoundRectangle 20" Padding="22" WidthRequest="320" HorizontalOptions="Center" VerticalOptions="Center">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="🏆 Estatísticas" TextColor="#FFD166" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+
+                    <Label Text="MODO SOLO" TextColor="#94B0A6" FontSize="11" FontAttributes="Bold" />
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Border Grid.Column="0" BackgroundColor="#141F1C" Stroke="#FFD166" StrokeShape="RoundRectangle 10" Padding="8">
+                            <VerticalStackLayout HorizontalOptions="Center">
+                                <Label Text="🥇 Ouro" TextColor="#FFD166" FontSize="11" HorizontalOptions="Center" />
+                                <Label Text="{Binding StatGold}" TextColor="White" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="1" BackgroundColor="#141F1C" Stroke="#C0C0C0" StrokeShape="RoundRectangle 10" Padding="8">
+                            <VerticalStackLayout HorizontalOptions="Center">
+                                <Label Text="🥈 Prata" TextColor="#D8E2DC" FontSize="11" HorizontalOptions="Center" />
+                                <Label Text="{Binding StatSilver}" TextColor="White" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="2" BackgroundColor="#141F1C" Stroke="#CD7F32" StrokeShape="RoundRectangle 10" Padding="8">
+                            <VerticalStackLayout HorizontalOptions="Center">
+                                <Label Text="🥉 Bronze" TextColor="#E9A368" FontSize="11" HorizontalOptions="Center" />
+                                <Label Text="{Binding StatBronze}" TextColor="White" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                    <Label Text="{Binding StatSoloLosses, StringFormat='Derrotas Solo: {0}'}" TextColor="#CBD8D3" FontSize="13" />
+
+                    <BoxView HeightRequest="1" Color="#354F46" />
+                    <Label Text="MULTIPLAYER (2–4 JOGADORES)" TextColor="#94B0A6" FontSize="11" FontAttributes="Bold" />
+                    <Grid ColumnDefinitions="*,*">
+                        <Label Grid.Column="0" Text="{Binding StatMultiWins, StringFormat='Vitórias: {0}'}" TextColor="#2EC4B6" FontSize="13" FontAttributes="Bold" />
+                        <Label Grid.Column="1" Text="{Binding StatMultiLosses, StringFormat='Derrotas: {0}'}" TextColor="#FF6B6B" FontSize="13" HorizontalTextAlignment="End" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="#354F46" />
+                    <Label Text="GERAL" TextColor="#94B0A6" FontSize="11" FontAttributes="Bold" />
+                    <Label Text="{Binding StatWinRate, StringFormat='Taxa de Vitória: {0}'}" TextColor="White" FontSize="13" />
+                    <Label Text="{Binding StatEnemiesDefeated, StringFormat='Inimigos Derrotados: {0}'}" TextColor="#CBD8D3" FontSize="13" />
+                    <Label Text="{Binding StatExactKills, StringFormat='Abates com Dano Exato (★): {0}'}" TextColor="#FFD166" FontSize="13" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,6,0,0">
+                        <Button Grid.Column="0" Text="Zerar" Command="{Binding ResetStatsCommand}" BackgroundColor="#6B2D2D" TextColor="White" HeightRequest="42" />
+                        <Button Grid.Column="1" Text="Fechar" Command="{Binding CloseStatsCommand}" BackgroundColor="#2A9D8F" TextColor="White" FontAttributes="Bold" HeightRequest="42" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- CAMADA 7: REGRAS RÁPIDAS -->
+        <Grid IsVisible="{Binding IsRulesVisible}" BackgroundColor="#EB0D1512" InputTransparent="False" Padding="18">
+            <Border BackgroundColor="#1E2C28" Stroke="#4A6B60" StrokeThickness="2" StrokeShape="RoundRectangle 20" Padding="18" MaximumWidthRequest="440" MaximumHeightRequest="580" VerticalOptions="Center">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+                    <Label Grid.Row="0" Text="📖 Regras Rápidas — Regicide" TextColor="#FFD166" FontSize="19" FontAttributes="Bold" HorizontalOptions="Center" />
+
+                    <ScrollView Grid.Row="1">
+                        <VerticalStackLayout Spacing="10" Padding="2,0">
+
+                            <Border BackgroundColor="#141F1C" StrokeShape="RoundRectangle 10" Padding="12">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="🎯 OBJETIVO" TextColor="#F4A261" FontSize="12" FontAttributes="Bold" />
+                                    <Label Text="Derrote os 12 membros da realeza em sequência: 4 Valetes (10⚔ / 20❤), 4 Rainhas (15⚔ / 30❤) e 4 Reis (20⚔ / 40❤)." TextColor="#E9F5F0" FontSize="12" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border BackgroundColor="#141F1C" StrokeShape="RoundRectangle 10" Padding="12">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="🔄 PASSOS DO TURNO" TextColor="#F4A261" FontSize="12" FontAttributes="Bold" />
+                                    <Label Text="1. Jogue 1 carta, um Combo ou um Companheiro Animal.&#x0a;2. Resolva os poderes dos naipes jogados.&#x0a;3. Cause o dano ao inimigo.&#x0a;4. Se ele sobreviver, descarte cartas cuja soma seja maior ou igual ao Ataque atual dele." TextColor="#E9F5F0" FontSize="12" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border BackgroundColor="#141F1C" StrokeShape="RoundRectangle 10" Padding="12">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="✨ PODERES DOS NAIPES" TextColor="#F4A261" FontSize="12" FontAttributes="Bold" />
+                                    <Label Text="♥ Copas: Embaralha o descarte e devolve X cartas para o fundo da Taverna (sempre antes de Ouros).&#x0a;♦ Ouros: Compra X cartas até o limite da mão (no sentido horário no multiplayer).&#x0a;♠ Espadas: Reduz o ataque do inimigo atual em X permanentemente.&#x0a;♣ Paus: Dobra o dano causado neste ataque.&#x0a;⚠ Imunidade: Inimigos ignoram o poder do próprio naipe." TextColor="#E9F5F0" FontSize="12" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border BackgroundColor="#141F1C" StrokeShape="RoundRectangle 10" Padding="12">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="⚡ COMBOS E ALIADOS" TextColor="#F4A261" FontSize="12" FontAttributes="Bold" />
+                                    <Label Text="• Combo: 2 a 4 cartas de mesmo número (2, 3, 4 ou 5) somando no máximo 10.&#x0a;• Companheiro Animal (🐾): 1 Ás (valor 1) + 1 outra carta qualquer — ativa ambos os naipes com o valor somado!&#x0a;• Valores na mão: A = 1, 2–10 = face, J = 10, Q = 15, K = 20." TextColor="#E9F5F0" FontSize="12" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border BackgroundColor="#141F1C" StrokeShape="RoundRectangle 10" Padding="12">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="★ DANO EXATO" TextColor="#FFD166" FontSize="12" FontAttributes="Bold" />
+                                    <Label Text="Se o dano zerar a vida do inimigo exatamente, ele vai para o TOPO da Taverna (você poderá comprá-lo e usá-lo na sua mão!)." TextColor="#E9F5F0" FontSize="12" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border BackgroundColor="#141F1C" StrokeShape="RoundRectangle 10" Padding="12">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="🃏 SOLO vs. MULTIPLAYER" TextColor="#F4A261" FontSize="12" FontAttributes="Bold" />
+                                    <Label Text="• Solo: Mão de 8 cartas + 2 Bobos (descarta a mão e compra até 8). Medalhas: 🥇 Ouro (0 Bobos), 🥈 Prata (1), 🥉 Bronze (2).&#x0a;• 2–4 Jogadores: Mãos de 7/6/5 cartas. Você pode Passar Turno (exceto se todos os outros já passaram). Em 3J/4J, Bobos no baralho cancelam a imunidade do inimigo, pulam o contra-ataque e deixam você escolher o próximo jogador." TextColor="#E9F5F0" FontSize="12" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </VerticalStackLayout>
+                    </ScrollView>
+
+                    <Button Grid.Row="2" Text="Entendi!" Command="{Binding CloseRulesCommand}" BackgroundColor="#2A9D8F" TextColor="White" FontAttributes="Bold" HeightRequest="44" />
+                </Grid>
             </Border>
         </Grid>
     </Grid>

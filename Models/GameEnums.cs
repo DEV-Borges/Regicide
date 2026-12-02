@@ -1,19 +1,28 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Regicide.Models;
+﻿namespace Regicide.Models;
 
 public enum Suit
 {
-    Hearts,   // Copas: Cura (devolve do descarte para o fundo da Taverna)
-    Diamonds, // Ouros: Compra cartas
-    Spades,   // Espadas: Escudo (reduz ataque do inimigo)
-    Clubs     // Paus: Dano dobrado
+    None = 0, // Usado pela carta Bobo da Corte no multiplayer
+    Hearts = 1,
+    Diamonds = 2,
+    Spades = 3,
+    Clubs = 4
+}
+
+public static class SuitHelper
+{
+    public static readonly Suit[] StandardSuits =
+    [
+        Suit.Hearts,
+        Suit.Diamonds,
+        Suit.Spades,
+        Suit.Clubs
+    ];
 }
 
 public enum Rank
 {
+    Jester = 0,
     Ace = 1,
     Two = 2, Three = 3, Four = 4, Five = 5,
     Six = 6, Seven = 7, Eight = 8, Nine = 9, Ten = 10,
@@ -22,8 +31,36 @@ public enum Rank
 
 public enum GamePhase
 {
-    PlayerAttack,       // Passo 1: Escolher carta(s) para atacar
-    EnemyCounterAttack, // Passo 4: Descartar cartas para absorver dano
+    PlayerAttack,
+    EnemyCounterAttack,
+    ChoosingJesterTarget, // Multiplayer: escolher quem joga o próximo turno
     Victory,
     Defeat
 }
+
+public enum VictoryMedal
+{
+    None,
+    Gold,
+    Silver,
+    Bronze
+}
+
+public enum AnimationKind
+{
+    None,
+    EnemyHit,
+    EnemyDefeated,
+    EnemyExactKill,
+    EnemyCounterAttack,
+    PlayerDefended,
+    JesterPlayed,
+    InvalidMove
+}
+
+public record GameAnimationEvent(
+    AnimationKind Kind,
+    string FloatingText,
+    string HexColor,
+    bool FollowUpCounterAttack = false
+);

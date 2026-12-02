@@ -18,7 +18,9 @@ namespace Regicide
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
+            builder.Services.AddSingleton<Regicide.Services.SoundService>();
             builder.Services.AddSingleton<Regicide.Services.GameSaveService>();
+            builder.Services.AddSingleton<Regicide.Services.StatsService>();
             builder.Services.AddSingleton<Regicide.Services.RegicideEngine>();
             builder.Services.AddTransient<Regicide.ViewModels.GameViewModel>();
             builder.Services.AddTransient<MainPage>();
