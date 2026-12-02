@@ -28,10 +28,13 @@
 		<MauiXamlInflator>SourceGen</MauiXamlInflator>
 
 		<!-- Display name -->
-		<ApplicationTitle>Regicide</ApplicationTitle>
+		<ApplicationTitle>KingsKiller</ApplicationTitle>
 
 		<!-- App Identifier -->
-		<ApplicationId>com.companyname.regicide</ApplicationId>
+		<ApplicationId>com.DEV-Borges.KingsKiller</ApplicationId>
+
+		<!-- Nome do arquivo .exe gerado no Windows (sem espaços nem apóstrofo) -->
+		<AssemblyName>KingsKiller</AssemblyName>
 
 		<!-- Versions -->
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
