@@ -5,7 +5,7 @@
              x:Class="Regicide.MainPage"
              x:DataType="vm:GameViewModel"
              BackgroundColor="#121C19"
-             Title="REGICIDE">
+             Title="King's Killer">
 
     <Grid>
         <!-- CAMADA 1: TABULEIRO DO JOGO -->
@@ -427,7 +427,7 @@
         <Grid IsVisible="{Binding IsMenuVisible}" BackgroundColor="#EB0D1512" InputTransparent="False">
             <Border BackgroundColor="#1E2C28" Stroke="#4A6B60" StrokeThickness="2" StrokeShape="RoundRectangle 20" Padding="24" WidthRequest="310" HorizontalOptions="Center" VerticalOptions="Center">
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="REGICIDE" TextColor="#F4A261" FontSize="32" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label Text="KING'S KILLER" TextColor="#F4A261" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" />
 
                     <Label Text="JOGADORES PARA NOVO JOGO" TextColor="#94B0A6" FontSize="11" HorizontalOptions="Center" />
                     <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
@@ -514,7 +514,7 @@
         <Grid IsVisible="{Binding IsRulesVisible}" BackgroundColor="#EB0D1512" InputTransparent="False" Padding="18">
             <Border BackgroundColor="#1E2C28" Stroke="#4A6B60" StrokeThickness="2" StrokeShape="RoundRectangle 20" Padding="18" MaximumWidthRequest="440" MaximumHeightRequest="580" VerticalOptions="Center">
                 <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
-                    <Label Grid.Row="0" Text="📖 Regras Rápidas — Regicide" TextColor="#FFD166" FontSize="19" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label Grid.Row="0" Text="📖 Regras Rápidas — King's Killer" TextColor="#FFD166" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
 
                     <ScrollView Grid.Row="1">
                         <VerticalStackLayout Spacing="10" Padding="2,0">
